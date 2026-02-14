@@ -1,0 +1,80 @@
+<!-- html -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Generador QR </title>
+    <meta charset="utf8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <div class="card">
+      <h1>Generador QR PRO</h1>
+
+      <!-- Selector tipo -->
+      <select id="tipo" onchange="cambiarFormulario()">
+          <option value="url">URL</option>
+          <option value="wifi">WiFi</option>
+          <option value="contacto">Contacto</option>
+      </select>
+
+      <!-- Contenido dinámico -->
+      <div id="formulario"></div>
+      
+      <div class="custom-panel">
+    <h3>🎨 Personalización</h3>
+
+    <div class="custom-grid">
+        
+        <div class="field">
+            <label>Color QR</label>
+            <input type="color" id="colorQR" value="#000000">
+        </div>
+
+        <div class="field">
+            <label>Color Fondo</label>
+            <input type="color" id="colorFondo" value="#ffffff">
+        </div>
+
+        <div class="field full">
+            <label>Tamaño</label>
+            <input type="range" id="sizeQR" min="150" max="400" value="250">
+        </div>
+
+        <div class="field checkbox centrar">
+          <input type="checkbox" id="bordesRedondeados">
+          <label for="bordesRedondeados">Bordes redondeados</label>
+        </div>
+
+        <div class="field checkbox centrar">
+            <input type="checkbox" id="usarDegradado">
+            <label for="usarDegradado">Usar degradado</label>
+        </div>
+
+       <div class="field full">
+          <label>Logo (opcional)</label>
+
+          <label class="file-upload">
+                  <input type="file" id="logoInput" accept="image/*">
+                  <span>Seleccionar imagen</span>
+            </label>
+
+            <small id="fileName"></small>
+        </div>
+
+    </div>
+
+
+      <div class="buttons">
+          <button class="btn-generate" onclick="generarQR()">Generar</button>
+          <button class="btn-download" onclick="descargarQR()">Descargar</button>
+      </div>
+
+      <div id="qr"></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator/qrcode.min.js"></script>
+
+</body>
+<script src="./js/script.js"></script>
+</html>
